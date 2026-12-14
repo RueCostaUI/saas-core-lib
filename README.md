@@ -18,7 +18,6 @@ A lightweight, zero-dependency Java 17 utility library built for multi-branch Sa
 
 Clone the repository and install the artifact into your local Maven repository (`~/.m2`):
 
-```bash
 git clone [https://github.com/RueCostaUI/saas-core-lib.git](https://github.com/RueCostaUI/saas-core-lib.git)
 cd saas-core-lib
 mvn clean install
@@ -32,8 +31,35 @@ XML
     <version>1.0.0-SNAPSHOT</version>
 </dependency>
 
+## Project Structure
+
+```text
+saas-core-lib/
+├── README.md
+├── gitignore
+├── pom.xml
+└── src
+    ├── main
+    │   └── java
+    │       └── io
+    │           └── github
+    │               └── ruecosta
+    │                   └── saas
+    │                       └── core
+    │                           ├── audit
+    │                           │   └── VarianceEvaluator.java
+    │                           ├── finance
+    │                           │   └── TaxCalculator.java
+    │                           ├── security
+    │                           │   └── PasswordPolicyValidator.java
+    │                           └── util
+    │                               └── CodeGenerator.java
+    └── test
+        └── java
+```
 Usage Examples
-Tax Breakdown (TaxCalculator)
+
+1. Tax Breakdown (TaxCalculator)
 
 TaxCalculator.TaxBreakdown breakdown = TaxCalculator.extractFromInclusive(
         new BigDecimal("1150.00"),
@@ -43,14 +69,14 @@ TaxCalculator.TaxBreakdown breakdown = TaxCalculator.extractFromInclusive(
 // breakdown.taxAmount() -> 150.00
 // breakdown.totalAmount() -> 1150.00
 
-Sequential Code Generation (CodeGenerator)
+2. Sequential Code Generation (CodeGenerator)
 
 String nextCode = CodeGenerator.nextSequentialCode(
         "SUP", 4, List.of("SUP-0001", "SUP-0002", "SUP-0009")
 );
 // nextCode -> "SUP-0010"
 
-Stock Variance Evaluation (VarianceEvaluator)
+3. Stock Variance Evaluation (VarianceEvaluator)
 
 VarianceEvaluator.VarianceResult result = VarianceEvaluator.evaluate(
         new BigDecimal("5000.00"), // opening stock
@@ -62,7 +88,7 @@ VarianceEvaluator.VarianceResult result = VarianceEvaluator.evaluate(
 );
 // result.bookClosing() -> 5500.00, result.varianceAmount() -> -350.00, result.critical() -> true
 
-Password Validation (PasswordPolicyValidator)
+4. Password Validation (PasswordPolicyValidator)
 
 boolean valid = PasswordPolicyValidator.isValid("Secure@2026"); // true
 boolean same  = PasswordPolicyValidator.matches("Secure@2026", "Secure@2026"); // true
