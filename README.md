@@ -31,37 +31,63 @@ XML
     <version>1.0.0-SNAPSHOT</version>
 </dependency>
 
+## Running Tests
+
+The library includes a JUnit 5 test suite under `src/test/java` covering core financial, auditing, code-generation, and security edge cases:
+
+* **`TaxCalculatorTest`**: Verifies tax-inclusive subtotal/tax extraction, unit-price calculations, zero-tax handling, `HALF_UP` rounding precision, and validation against null or negative inputs[cite: 6].
+* **`CodeGeneratorTest`**: Verifies sequential incrementation, zero-padding width enforcement, case normalization, filtering of unrelated/malformed entries, and blank-prefix fallbacks[cite: 8].
+* **`VarianceEvaluatorTest`**: Verifies book-closing stock calculations, variance ratio precision, critical flagging when exceeding absolute or percentage thresholds, and null-safe zero-throughput handling[cite: 5].
+* **`PasswordPolicyValidatorTest`**: Verifies password complexity enforcement (minimum 8 characters, uppercase letter, digit, and special character), rejection of null/blank inputs, and confirmation matching[cite: 7].
+
+Execute the full test suite with Maven:
+
+```
+mvn test
+```
+
 ## Project Structure
 
 ```text
 saas-core-lib/
-├── README.md
-├── gitignore
+├── LICENSE
 ├── pom.xml
-└── src
-    ├── main
-    │   └── java
-    │       └── io
-    │           └── github
-    │               └── ruecosta
-    │                   └── saas
-    │                       └── core
-    │                           ├── audit
-    │                           │   └── VarianceEvaluator.java
-    │                           ├── finance
-    │                           │   └── TaxCalculator.java
-    │                           ├── security
-    │                           │   └── PasswordPolicyValidator.java
-    │                           └── util
-    │                               └── CodeGenerator.java
-    └── test
-        └── java
+├── README.md
+└── src/
+    ├── main/
+    │   └── java/
+    │       └── io/
+    │           └── github/
+    │               └── ruecosta/
+    │                   └── saas/
+    │                       └── core/
+    │                           ├── audit/
+    │                           │   └── VarianceEvaluator.java
+    │                           ├── finance/
+    │                           │   └── TaxCalculator.java
+    │                           ├── security/
+    │                           │   └── PasswordPolicyValidator.java
+    │                           └── util/
+    │                               └── CodeGenerator.java
+    └── test/
+        └── java/
+            └── io/
+                └── github/
+                    └── ruecosta/
+                        └── saas/
+                            └── core/
+                                ├── audit/
+                                │   └── VarianceEvaluatorTest.java
+                                ├── finance/
+                                │   └── TaxCalculatorTest.java
+                                ├── security/
+                                │   └── PasswordPolicyValidatorTest.java
+                                └── util/
+                                    └── CodeGeneratorTest.java
 ```
 Usage Examples
 
-1. Tax Breakdown (TaxCalculator)
-
-TaxCalculator.TaxBreakdown breakdown = TaxCalculator.extractFromInclusive(
+1. TaxCalculator.TaxBreakdown breakdown = TaxCalculator.extractFromInclusive(
         new BigDecimal("1150.00"),
         new BigDecimal("0.15")
 );
